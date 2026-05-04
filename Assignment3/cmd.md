@@ -1,14 +1,18 @@
+installation :
 sudo apt update
-
 sudo apt install flex bison gcc
-
 nano pos.l
 
 
+Using lex :
 lex pos.l
-
 gcc lex.yy.c -o pos -lfl
+./pos
 
+
+Using flex :
+flex pos.l
+gcc lex.yy.c -o pos -lfl
 ./pos
 
 

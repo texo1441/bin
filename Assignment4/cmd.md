@@ -1,11 +1,27 @@
+installation :
+sudo apt update
+sudo apt install flex bison gcc
+
+Run using yacc :
 yacc -d calc.y
-
 lex calc.l
-
 gcc lex.yy.c y.tab.c -lm -o calc
-
 ./calc
 
+
+
+Run using bison :
+bison -d calc.y
+flex calc.l
+gcc lex.yy.c calc.tab.c -lm -o calc
+./calc
+
+VERY IMPORTANT Note :
+When using Bison, update your calc.l file:
+#include "calc.tab.h"
+
+❌ Not:
+#include "y.tab.h"
 
 
 
